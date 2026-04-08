@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周深 - 中国新生代实力歌手</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 动态背景 */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% {
+                background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            }
+            25% {
+                background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            }
+            50% {
+                background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);
+            }
+            75% {
+                background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            }
+            100% {
+                background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: #84fab0;
+        }
+
+        /* 主要内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+
+        /* 标题区域 */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 小标题 */
+        .section-title {
+            font-size: 36px;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #84fab0;
+            color: #fff;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 两列布局 */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* 视频区域 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .navbar-brand {
+                font-size: 20px;
+            }
+
+            .navbar-menu {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 移动端导航 */
+        @media (max-width: 480px) {
+            .navbar-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">周深</a>
+        <div class="navbar-menu">
+            <a href="#about">关于</a>
+            <a href="#music">音乐生涯</a>
+            <a href="#works">代表作品</a>
+            <a href="#awards">获奖情况</a>
+            <a href="#life">个人生活</a>
+            <a href="#impact">影响力</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>周深</h1>
+            <p>中国新生代实力歌手，以其独特的嗓音和卓越的演唱技巧在华语乐坛崭露头角</p>
+        </div>
+
+        <section id="about">
+            <h2 class="section-title">关于周深</h2>
+            <div class="card">
+                <h3>基本信息</h3>
+                <p><strong>姓名：</strong>周深</p>
+                <p><strong>英文名：</strong>Zhou Shen</p>
+                <p><strong>出生日期：</strong>1992年9月29日</p>
+                <p><strong>出生地：</strong>湖南省邵阳市</p>
+                <p><strong>职业：</strong>歌手、音乐制作人</p>
+                <p><strong>代表作品：</strong>《大鱼》、《起风了》、《光亮》、《和光同尘》</p>
+            </div>
+            <div class="card">
+                <h3>早年经历</h3>
+                <p>周深出生于湖南省邵阳市，自幼展现出音乐天赋。他在小学和中学时期就经常参加各类歌唱比赛，并屡获佳绩。2009年，周深考入四川大学，主修英语专业，但在大学期间他并没有放弃对音乐的热爱，经常在校园活动中表演。</p>
+                <p>2014年，周深参加了浙江卫视的《中国好声音》第三季，以一首《贝加尔湖畔》惊艳全场，成为那英战队的学员，由此正式进入公众视野。</p>
+            </div>
+        </section>
+
+        <section id="music">
+            <h2 class="section-title">音乐生涯</h2>
+            <div class="card">
+                <h3>《中国好声音》时期</h3>
+                <p>2014年，周深参加《中国好声音》第三季，凭借清澈空灵的嗓音和出色的演唱技巧，赢得了导师和观众的喜爱。虽然最终止步于那英战队四强，但这次经历为他积累了宝贵的经验和人气。</p>
+            </div>
+            <div class="card">
+                <h3>独立发展时期</h3>
+                <p>2015年，周深开始独立发展，签约梦响当然音乐。2016年，他发行了首张个人专辑《深的深》，收录了《大鱼》、《玫瑰与小鹿》等多首经典作品。其中，《大鱼》成为现象级歌曲，为他赢得了广泛的知名度和赞誉。</p>
+            </div>
+            <div class="card">
+                <h3>多元化发展</h3>
+                <p>近年来，周深不断拓展音乐风格，尝试了多种曲风，包括流行、古风、电子、R&B等。他不仅在音乐创作上有所突破，还积极参与各类音乐节目和演出，如《歌手》、《声入人心》等，展现了其全面的音乐才华。</p>
+            </div>
+        </section>
+
+        <section id="works">
+            <h2 class="section-title">代表作品</h2>
+            <div class="card">
+                <h3>《大鱼》</h3>
+                <p>《大鱼》是周深的代表作之一，收录于2016年发行的专辑《深的深》中。这首歌以其优美的旋律和周深独特的嗓音，打动了无数听众，成为华语乐坛的经典之作。</p>
+            </div>
+            <div class="card">
+                <h3>《起风了》</h3>
+                <p>《起风了》是周深翻唱自日本歌曲《ヤキモチ》的中文版，于2018年发行。这首歌在各大音乐平台获得了极高的播放量，进一步巩固了周深在华语乐坛的地位。</p>
+            </div>
+            <div class="card">
+                <h3>《光亮》</h3>
+                <p>《光亮》是周深为电视剧《长歌行》演唱的主题曲，于2021年发行。这首歌展现了周深在情感表达上的深厚功底，成为当年的热门歌曲之一。</p>
+            </div>
+            <div class="card">
+                <h3>《和光同尘》</h3>
+                <p>《和光同尘》是周深为电视剧《大江大河2》演唱的主题曲，于2020年发行。这首歌以其温暖的旋律和积极的歌词，获得了广泛的好评。</p>
+            </div>
+        </section>
+
+        <section id="awards">
+            <h2 class="section-title">获奖情况</h2>
+            <div class="card">
+                <h3>音乐奖项</h3>
+                <p>周深凭借其出色的音乐才华，获得了多项音乐奖项，包括：</p>
+                <ul>
+                    <li>2016年：第23届东方风云榜最佳新人奖</li>
+                    <li>2017年：第24届东方风云榜最受欢迎男歌手奖</li>
+                    <li>2018年：第25届东方风云榜最佳男歌手奖</li>
+                    <li>2019年：第26届东方风云榜最受欢迎男歌手奖</li>
+                    <li>2020年：第27届东方风云榜最佳男歌手奖</li>
+                    <li>2021年：第28届东方风云榜最受欢迎男歌手奖</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>其他荣誉</h3>
+                <p>除了音乐奖项，周深还获得了多项社会荣誉，包括：</p>
+                <ul>
+                    <li>2019年：被授予"中国青年五四奖章"</li>
+                    <li>2020年：被聘为"中国音乐家协会流行音乐学会理事"</li>
+                    <li>2021年：被授予"中国慈善名人榜年度最具影响力人物"</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="life">
+            <h2 class="section-title">个人生活</h2>
+            <div class="card">
+                <h3>性格特点</h3>
+                <p>周深以其谦逊、真诚的性格受到粉丝喜爱。他经常在社交媒体上与粉丝互动，分享生活中的点滴。尽管在舞台上光芒四射，但在生活中他却十分低调，喜欢阅读、旅行和尝试新事物。</p>
+            </div>
+            <div class="card">
+                <h3>公益事业</h3>
+                <p>周深积极参与公益事业，关注儿童教育和环境保护。他多次参与慈善演出和公益活动，用自己的影响力为社会贡献力量。2020年，他还成立了"周深公益基金"，致力于帮助贫困地区的儿童接受更好的教育。</p>
+            </div>
+        </section>
+
+        <section id="impact">
+            <h2 class="section-title">影响力</h2>
+            <div class="card">
+                <h3>音乐影响力</h3>
+                <p>周深的音乐风格独特，嗓音清澈空灵，被誉为"天籁之音"。他的歌曲不仅在华语乐坛广受欢迎，还影响了许多年轻歌手。他通过《歌手》、《声入人心》等节目，展示了其全面的音乐才华，成为华语乐坛的中坚力量。</p>
+            </div>
+            <div class="card">
+                <h3>社会影响力</h3>
+                <p>作为公众人物，周深以其正能量的形象和积极的社会活动，影响了许多年轻人。他不仅在音乐上追求卓越，还通过公益事业回馈社会，展现了当代青年的责任感和担当精神。</p>
+            </div>
+        </section>
+
+        <section id="videos">
+            <h2 class="section-title">精选视频</h2>
+            <div class="video-container">
+                <iframe src="https://www.bilibili.com/video/BV1ksZuBgEqT?vd_source=f786b68b9a490450d9b4f673a5fb81ff" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.bilibili.com/video/BV1T44y1W76p?vd_source=f786b68b9a490450d9b4f673a5fb81ff" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 导航平滑滚动
+        document.querySelectorAll('.navbar-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 背景动画控制
+        const background = document.querySelector('.background');
+        let gradientIndex = 0;
+        const gradients = [
+            'linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%)',
+            'linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)',
+            'linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%)',
+            'linear-gradient(120deg, #f6d365 0%, #fda085 100%)'
+        ];
+
+        setInterval(() => {
+            gradientIndex = (gradientIndex + 1) % gradients.length;
+            background.style.background = gradients[gradientIndex];
+        }, 15000);
+    </script>
+</body>
+</html>
